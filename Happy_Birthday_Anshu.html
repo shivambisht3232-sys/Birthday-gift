@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anshu 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding-top: 50px;
+}
+
+h1 {
+    font-size: 45px;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.photo {
+    margin-top: 20px;
+}
+
+.photo img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4e88;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4e88;
+    color: white;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 20px #ff2e63; }
+}
+
+/* Falling Hearts */
+.heart {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #ff4e88;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <h1>Happy Birthday Anshu 🎂💖</h1>
+    
+    <div class="photo">
+        <img src="https://via.placeholder.com/220" alt="Anshu's Photo">
+    </div>
+
+    <p>
+        To the most caring and lovely soul 💕<br>
+        Your cute smile makes everything brighter.<br>
+        May your day be filled with happiness, laughter, and all the love you truly deserve.
+    </p>
+
+    <button onclick="showPopup()">Click for Special Surprise 💌</button>
+</div>
+
+<div class="popup" id="popup">
+    <h2>For You Anshu 💖</h2>
+    <p>
+        You are not just special… you are unforgettable.  
+        May your life always shine as beautifully as your heart. ✨  
+        Stay amazing forever!
+    </p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+}
+
+function showPopup() {
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
